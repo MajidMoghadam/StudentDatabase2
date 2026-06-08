@@ -1,21 +1,30 @@
 #include "Student.h"
 
 // ================= LOAD =================
-// Reads student text file data into the array until full
 void loadStudents(Student students[], int& count)
 {
-    ifstream inputFile("students.txt");
+    ifstream file("Students90.txt");
 
-    while (count < MAX_STUDENTS &&
-        inputFile >> students[count].firstName
-        >> students[count].lastName
-        >> students[count].id
-        >> students[count].grade)
+    //while count  < max num students
+    //while there are three pieces of text to be read in the file
+    while (count < STUDENT_MAX)
     {
+        file >> students[count].firstName
+            >> students[count].lastName
+            >> students[count].id;
+
+        for (int j = 0; j < NUM_ASSIGNMENTS; j++)
+            file >> students[count].assignments[j];
+
+        file >> students[count].average;
+
+        for (int j = 0; j < NUM_COURSES; j++)
+            file >> students[count].courses[j];
+
         count++;
     }
 
-    inputFile.close();
+    file.close();
 }
 
 // ================= DISPLAY ALL STUDENT INFO =================
